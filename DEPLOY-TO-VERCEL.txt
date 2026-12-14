@@ -1,0 +1,26 @@
+ASHTON HIGH SCHOOL — PUBLISH PACKAGE
+
+YOUR EXISTING VERCEL SETTINGS
+You already configured these three variables in Production, Preview, and Development. Keep them as they are; do not paste the secret into any website file:
+  SUPABASE_URL
+  SUPABASE_ANON_KEY
+  SUPABASE_SECRET_KEY (server-side only)
+
+PUBLISH THE WEBSITE
+1. Download and extract this ZIP on your computer. Open the extracted ashton-high-school folder.
+2. Open a terminal in that folder.
+3. Run: npx vercel --prod
+4. If prompted, sign in and select your existing Ashton website Vercel project. Confirm the project root is this folder.
+5. Wait for Vercel to finish and open the Production URL it reports.
+
+SUPABASE FINALIZATION
+1. Back up your Supabase project. The original supabase/schema.sql is already installed; do not run it again.
+2. In Supabase SQL Editor, run supabase/phase2_migration.sql once.
+3. Follow supabase/OWNER-SETUP.md to change the existing Owner Auth email to jake.monroe@ashtonhigh.com and update the profile while preserving the same UUID. Do not create a duplicate Owner user.
+4. Test the Owner sign-in, Website Editor, employment form, and internal mail with test accounts.
+5. Check /api/health. It checks environment configuration only, not database or end-to-end functionality.
+
+IMPORTANT SIS STATUS
+The public website can be deployed. The SIS bridge mirrors known student grades/attendance (including offline students) and online team-filtered classroom data. The website staff command panel supports allowlisted gradebook, attendance, accounting, discipline, student-support, counselor, grade-request, SIS mail, profile, and SIS-settings actions. The linked staff Roblox account must be online and authorized in-game. Staff roster management, calendar administration, automatic student registration/Roblox verification, and some read-only staff pages are not bridged. Roblox Studio installation and live Supabase/Roblox tests are still required; do not announce live SIS access until those tests pass.
+
+The Roblox bridge token is optional for the initial public website deployment. Add ASHTON_ROBLOX_BRIDGE_TOKEN to Vercel and create the matching Roblox Secret only when you are ready to install and test the bridge. After the Owner is active, grant staff accounts only the needed permissions, such as sis_gradebook_write, sis_attendance_write, sis_accounting_manage, sis_discipline_manage, sis_support_manage, sis_counselor_manage, sis_grade_requests_manage, sis_mail_manage, and sis_settings_manage, and ensure each staff Roblox account has a trusted verified roblox_links record.

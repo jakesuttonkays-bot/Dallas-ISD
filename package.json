@@ -1,0 +1,13 @@
+{
+  "name": "ashton-high-school",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "for f in api/*.js api-handlers/*.js lib/*.js *.js; do node --check \"$f\" || exit 1; done",
+    "smoke": "node scripts/smoke-check.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

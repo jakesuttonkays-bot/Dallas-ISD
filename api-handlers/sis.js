@@ -1,0 +1,9 @@
+import {db,json,method,requireUser} from '../lib/server.js';
+export default async function handler(req,res){if(!method(req,res,['GET']))return;try{const ctx=await requireUser(req,res);if(!ctx)return;const uid=ctx.user.id;const student=ctx.profile.account_type==='student';if(!student&&ctx.profile.role!=='owner'&&!ctx.permissions.includes('view_sis_all')&&!ctx.permissions.includes('manage_sis'))return json(res,403,{error:'Your account does not have SIS management permissions.'});const q=student?`student_profile_id=eq.${uid}`:'';const [classes,assignments,grades,attendance,notices,syncRuns]=await Promise.all([
+ db('sis_enrollments',{query:`select=id,course_name,teacher_name,period,room,term&${q||'id=not.is.null'}&order=period.asc`}),
+ db('sis_assignments',{query:`select=id,course_name,title,description,due_at,status&${q||'id=not.is.null'}&order=due_at.asc`}),
+ db('sis_grades',{query:`select=id,course_name,assignment_title,score,possible,letter_grade,updated_at&${q||'id=not.is.null'}&order=updated_at.desc`}),
+ db('sis_attendance',{query:`select=id,school_date,status,course_name,notes&${q||'id=not.is.null'}&order=school_date.desc`}),
+ db('sis_notices',{query:'select=id,title,body,published_at&is_published=eq.true&order=published_at.desc'}),
+ db('roblox_sync_runs',{query:'select=created_at,counts,source&order=created_at.desc&limit=1'})
+ ]);return json(res,200,{profile:ctx.profile,role:ctx.profile.role,permissions:ctx.permissions,classes,assignments,grades,attendance,notices,lastRobloxSync:syncRuns?.[0]||null,source:syncRuns?.[0]?'Records shown are the latest one-way mirror from Roblox. Roblox remains the source of truth.':'Roblox bridge is not sending records yet. This dashboard will populate after the server-side publisher is integrated and tested.'});}catch(e){return json(res,500,{error:e.message||'SIS data request failed.'});}}

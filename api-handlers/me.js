@@ -1,0 +1,2 @@
+import {json,method,currentUser} from '../lib/server.js';
+export default async function handler(req,res){if(!method(req,res,['GET']))return;try{const ctx=await currentUser(req);if(!ctx)return json(res,401,{error:'Sign in required.'});return json(res,200,{profile:ctx.profile,permissions:ctx.permissions,isOwner:ctx.profile.role==='owner'&&ctx.profile.school_email.toLowerCase()==='jake.monroe@ashtonhigh.com'});}catch{return json(res,500,{error:'Could not load account.'});}}
