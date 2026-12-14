@@ -1,0 +1,58 @@
+/* Ashton High School SIS — original Ashton-branded portal refresh */
+:root{--ahs-blue:#2457a6;--ahs-navy:#0b1f3a;--ahs-ink:#17263d;--ahs-muted:#69788d;--ahs-line:#e4eaf2;--ahs-bg:#f3f6fb;--ahs-card:#fff}
+.sis-page{background:var(--ahs-bg);color:var(--ahs-ink);font-family:'DM Sans',Arial,sans-serif}
+.sis-page .topline{background:#07172c;color:#dce7f5;font-size:10px;letter-spacing:.08em}
+.sis-page .topline a{color:#dce7f5;text-decoration:none}
+.sis-page .header{background:#fff;border-bottom:1px solid var(--ahs-line);box-shadow:0 3px 18px #102b4b08}
+.sis-page .nav-wrap{min-height:82px}
+.sis-page .brand{gap:13px;text-decoration:none}
+.sis-page .brand strong{font-size:13px;letter-spacing:.09em;color:var(--ahs-navy)}
+.sis-page .brand small{font-size:9px;letter-spacing:.15em;color:#74839a}
+.sis-page .brand-crest{width:48px;height:48px;border-radius:12px;background:#f0f4fa;padding:4px}
+.sis-page .nav-button{display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border-radius:8px;background:#eef3fa;color:var(--ahs-navy);font-size:11px;font-weight:700;text-decoration:none}
+.sis-main{min-height:calc(100vh - 155px);padding:42px 0 64px!important;background:var(--ahs-bg)!important;display:block!important}
+.sis-layout{max-width:1240px!important;display:grid!important;grid-template-columns:minmax(260px,.78fr) minmax(420px,1.22fr)!important;gap:30px!important;align-items:start!important}
+.sis-welcome{position:relative;overflow:hidden;min-height:520px;padding:38px 34px;border-radius:18px;background:linear-gradient(150deg,#0b1f3a 0%,#123b70 72%,#1e5799 100%);box-shadow:0 18px 45px #0b1f3a20}
+.sis-welcome:after{content:"";position:absolute;width:340px;height:340px;border:1px solid #ffffff19;border-radius:50%;right:-160px;bottom:-125px;box-shadow:0 0 0 34px #ffffff08,0 0 0 70px #ffffff05}
+.sis-welcome .section-label{color:#b9d2f2;letter-spacing:.17em;font-size:10px}
+.sis-welcome h1{font-size:clamp(36px,4vw,53px)!important;line-height:1.07!important;letter-spacing:-.045em!important;margin:24px 0 18px!important}
+.sis-welcome h1 em{color:#a9c9f2!important}
+.sis-welcome>p{font-size:13px!important;color:#d5e2f2!important;line-height:1.85!important;max-width:320px}
+.sis-perks{position:relative;z-index:1;gap:15px!important;margin-top:34px!important;font-size:11px!important;color:#e1ebf8!important}
+.sis-perks span{display:flex;align-items:center;gap:10px}
+.sis-watermark{font-size:72px!important;letter-spacing:.06em!important;color:#ffffff0b!important;margin-top:85px!important}
+.login-panel{max-width:none!important;padding:36px 40px!important;border:1px solid var(--ahs-line);border-radius:16px;box-shadow:0 16px 45px #152b490d!important}
+.login-icon{width:54px!important;height:54px!important;border-radius:13px!important;background:#edf3fb!important;padding:5px;margin-bottom:22px!important}
+.login-panel .section-label{color:var(--ahs-blue);font-size:9px;letter-spacing:.16em}
+.login-panel h2{font-size:28px!important;letter-spacing:-.035em;margin:10px 0 7px!important;color:var(--ahs-navy)!important}
+.login-panel .muted{color:var(--ahs-muted);font-size:12px!important;line-height:1.65}
+.login-panel label{font-size:11px!important;color:#34445b;margin:18px 0 8px!important}
+.login-panel input{height:46px;padding:0 13px!important;border:1px solid #dce4ef!important;border-radius:8px!important;background:#fbfcfe;font:12px 'DM Sans',Arial,sans-serif!important;transition:border-color .15s,box-shadow .15s}
+.login-panel input:focus{border-color:#5b8ed0!important;box-shadow:0 0 0 3px #2457a615;outline:0}
+.login-panel .full{min-height:47px;margin-top:24px!important;border-radius:8px!important;background:#174b8d!important;color:#fff!important;font-size:12px!important;font-weight:700;letter-spacing:.02em}
+.login-panel .full:hover{background:#103b72!important}
+.login-panel .notice{background:#f3f7fc!important;border:1px solid #e4edf8!important;border-left:3px solid #7ea6d8!important;border-radius:8px;padding:14px 15px!important}
+.login-panel .notice b{color:#244c7b!important;font-size:11px}
+.login-panel .notice p{color:#65758a!important;font-size:10px!important}
+.login-panel .back-link{color:#45658d!important;font-size:11px;margin-top:20px!important}
+.dashboard{min-width:0!important;grid-column:1/-1;background:transparent}
+.dash-head{padding:25px 28px;background:#fff;border:1px solid var(--ahs-line);border-radius:14px;margin-bottom:20px!important;box-shadow:0 8px 28px #152b4908}
+.dash-head .section-label{color:var(--ahs-blue);font-size:9px;letter-spacing:.16em}
+.dash-head h2{color:var(--ahs-navy);font-size:26px;margin:8px 0 5px}
+.dash-head .muted{margin:0;color:var(--ahs-muted)}
+.dash-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px!important}
+.dash-card{border:1px solid var(--ahs-line)!important;border-radius:13px!important;padding:21px 23px!important;box-shadow:0 7px 25px #152b4908!important;background:#fff!important}
+.dash-card h3{font-size:14px!important;letter-spacing:-.01em;color:var(--ahs-navy)!important;padding-bottom:13px;border-bottom:1px solid #edf1f6;margin-bottom:7px!important}
+.dash-item{padding:13px 0!important;border-color:#edf1f6!important;font-size:12px;color:#24364f}
+.dash-item small{font-size:10px!important;color:var(--ahs-muted)!important;line-height:1.6}
+.dash-card .empty{font-size:11px;color:var(--ahs-muted);padding:12px 0}
+.dash-card.wide{grid-column:1/-1}
+.staff-tools{margin-top:17px!important}
+.staff-tools select,.staff-tools textarea{border:1px solid #dce4ef!important;border-radius:8px!important;background:#fbfcfe;padding:12px!important;color:var(--ahs-ink)}
+.staff-tools .btn{border-radius:8px!important;background:#174b8d!important}
+.logout-btn{border:1px solid #d9e2ee!important;border-radius:8px!important;color:#24466f!important;font-size:11px;font-weight:700;padding:11px 15px!important}
+#sis-source-note{grid-column:1/-1;margin-top:16px;background:#eef4fb;border:1px solid #dce8f6;border-left:3px solid #6e9bd0;border-radius:8px;color:#526780;font-size:10px;line-height:1.6}
+.sis-page footer{background:#081a32!important;color:#c7d6e9}
+.sis-page footer .footer-bottom{font-size:9px;letter-spacing:.08em}
+@media(max-width:900px){.sis-layout{grid-template-columns:1fr!important;gap:20px!important}.sis-welcome{min-height:0;padding:30px}.sis-watermark{display:none}.sis-welcome h1{font-size:43px!important}.login-panel{max-width:none!important}}
+@media(max-width:620px){.sis-main{padding:24px 0 42px!important}.sis-layout{grid-template-columns:minmax(0,1fr)!important}.sis-welcome{padding:26px 23px;border-radius:13px}.sis-welcome h1{font-size:38px!important}.login-panel{padding:27px 22px!important;border-radius:13px}.dash-grid{grid-template-columns:1fr!important}.dash-card.wide{grid-column:auto}.dash-head{padding:21px 19px;align-items:flex-start!important}.dash-head>div:last-child{display:flex;gap:8px;flex-wrap:wrap}.dash-head h2{font-size:22px}.sis-page .brand strong{font-size:11px}.sis-page .brand small{font-size:8px}}
