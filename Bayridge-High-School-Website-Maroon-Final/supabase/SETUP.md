@@ -1,0 +1,10 @@
+# Supabase setup — Bayridge High School
+
+1. Confirm the existing base `schema.sql` has already been installed.
+2. Back up the Supabase project.
+3. Run the updated `phase2_migration.sql` once in Supabase SQL Editor. It creates the website SIS modules for discipline, calendar, fees, and support in addition to the existing schedule, assignment, grade, attendance, and announcement tables.
+4. Follow `OWNER-SETUP.md` to migrate the existing Owner Auth email to `jake.monroe@bayridgehigh.com` while preserving the existing UUID.
+5. Configure Supabase Auth email delivery and URL allow-lists for the production website.
+6. Test with non-production student and staff accounts before entering real student data.
+
+This SIS is hosted only on the Bayridge website. No game integration is required.

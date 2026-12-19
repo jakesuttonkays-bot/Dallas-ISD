@@ -1,0 +1,26 @@
+BAYRIDGE HIGH SCHOOL — WEBSITE & SIS PUBLISH
+
+BEFORE UPLOADING
+- This is a website-only SIS. It does not connect to or require changes in a Roblox game.
+- School identity: Bayridge High School, Home of the Bobcats.
+- Staff emails: firstname.lastname@bayridgehigh.com
+- Student emails: firstname.lastname@stu.bayridgehigh.com
+- Owner email: jake.monroe@bayridgehigh.com
+
+PUBLISH
+1. Extract this ZIP. The files are already at the ZIP root (index.html, package.json, api/, assets/, etc.).
+2. Open the GitHub repository connected to your Vercel project.
+3. Upload the extracted files and folders directly into the repository root. Do not create another enclosing folder and do not upload the ZIP itself.
+4. Commit the changes to the main branch.
+5. In Vercel, confirm the Root Directory is ./ (repository root), then wait for the new GitHub deployment to finish.
+
+SUPABASE SETUP REQUIRED
+1. Back up the Supabase project.
+2. Run supabase/phase2_migration.sql once in Supabase SQL Editor.
+3. Follow supabase/OWNER-SETUP.md to change the existing Owner Auth email to jake.monroe@bayridgehigh.com while preserving its existing UUID. Do not create a second Owner account.
+4. In Supabase Authentication URL Configuration, set the production Site URL and add the SIS invitation redirect URL: https://YOUR-PRODUCTION-DOMAIN/sis.html?invite=1
+5. Configure Supabase email delivery. Staff invitations and student email confirmations depend on it.
+6. In Vercel, verify SUPABASE_URL, SUPABASE_ANON_KEY, SUPABASE_SECRET_KEY, and BAYRIDGE_SITE_URL are configured in all required environments, then redeploy.
+
+FUNCTIONAL STATUS
+The package includes staff/student sign-in, pending student registration, invited staff password setup, role-aware access, internal school mail, student/staff directories, schedule entries, assignments, grade posting, attendance, discipline records, calendar events, announcements, billing display, and support requests. Staff write actions are permission-checked by the server. Run the updated phase2_migration.sql before using these modules. Existing student records are not imported automatically. Test Owner, staff, and student accounts with sample records first; do not enter real student information until access controls have been verified. A successful Vercel deployment alone does not prove Supabase setup is complete.
