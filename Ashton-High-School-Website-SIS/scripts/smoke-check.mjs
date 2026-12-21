@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import { readFileSync, existsSync } from 'node:fs';
+const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
+const home=read('index.html'),sis=read('sis.html'),css=read('styles.css'),js=read('sis.js'),api=read('api-handlers/sis.js'),migration=read('supabase/phase2_migration.sql');
+assert.match(home,/Ashton High School/);assert.match(home,/HOME OF THE RAVENS/);assert.match(home,/assets\/ashton-crest\.webp/);
+assert.match(sis,/Ashton High School SIS/);assert.match(sis,/Student Login/);assert.match(sis,/Staff Login/);
+for(const tab of ['students','staff','courses','assignments','grades','attendance','discipline','calendar','fees','notices','support','admin'])assert.match(sis,new RegExp(`data-tab="${tab}"`));
+assert.match(css,/--navy:#102B63/);assert.match(js,/\/api\/sis/);assert.match(js,/\/api\/accounts/);
+for(const table of ['sis_discipline','sis_calendar_events','sis_fees','sis_support_requests'])assert.match(migration,new RegExp(`create table if not exists public\\.${table}`));
+assert.match(api,/student_profile_id/);assert.match(api,/hasAny/);assert.doesNotMatch(sis,/Roblox SIS|RosarioSIS/);
+assert.ok(existsSync(new URL('../assets/ashton-crest.webp',import.meta.url)));
+assert.match(js,/@stu\.ashtonhigh\.com/);
+assert.match(read('lib/server.js'),/ASHTON_OWNER_EMAIL/);
+assert.doesNotMatch(read('lib/server.js'),/account_status: 'active'.*email_confirmed_at/);
+console.log('Ashton High School website SIS checks passed.');
