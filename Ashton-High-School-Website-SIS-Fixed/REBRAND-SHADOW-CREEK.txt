@@ -1,0 +1,13 @@
+ASHTON HIGH SCHOOL REBRAND
+
+Brand: Ashton High School
+Mascot: Ravens
+Colors: Carolina blue, navy, silver, white
+Staff email domain: @ashtonhigh.com
+Student email domain: @stu.ashtonhigh.com
+Permanent Owner email target: jake.monroe@ashtonhigh.com
+
+IMPORTANT ACCOUNT MIGRATION
+This package updates the application email-domain checks and the Owner identity guard in the SQL migration. It does NOT change an existing Supabase Auth user's email or rewrite existing profile records. Preserve the existing Owner UUID and records. Use Supabase Auth user management to change the existing Owner email, complete any confirmation flow, then update the matching public.profiles.school_email through the supported database workflow. Verify login and Owner access before retiring any old account.
+
+After deploying, verify staff login, student registration, Owner access, CMS, mail, and SIS API routes.
