@@ -24,7 +24,16 @@ export default async function handler(req, res) {
     const existing = await db('profiles', { query: `select=id&or=(school_email.eq.${encodeURIComponent(schoolEmail)},auth_email.eq.${encodeURIComponent(personalEmail)})&limit=1` });
     if (existing?.length) return json(res, 409, { error: 'That school email or personal email is already registered. Contact school administration if you need help.' });
     await db('profiles', { method: 'POST', body: { id: userId, school_email: schoolEmail, auth_email: personalEmail, account_type: 'student', role: 'student', account_status: 'pending', display_name: displayName } });
-    return json(res, 201, { ok: true, status: 'pending', message: 'Registration received. Check your personal email to verify it. Your SIS account stays locked until school approval.' });
+    let assigned;
+    try {
+      assigned = await db('rpc/quvan_assign_student_grade', { method: 'POST', body: { student_id: userId } });
+    } catch (error) {
+      await db('profiles', { method: 'DELETE', query: `id=eq.${encodeURIComponent(userId)}`, prefer: 'return=minimal' }).catch(() => {});
+      throw error;
+    }
+    const gradeLevel = Number(assigned);
+    if (![9, 10, 11, 12].includes(gradeLevel)) throw new Error('Automatic grade assignment did not return a valid grade.');
+    return json(res, 201, { ok: true, status: 'active', gradeLevel, message: `Registration complete. You have been enrolled in Grade ${gradeLevel}. Check your personal email to verify your address before signing in.` });
   } catch (error) {
     console.error('[Quvan High School API] student registration failed', { status: error?.status || null, code: error?.code || null });
     return json(res, 500, { error: 'Student registration could not be completed.' });
