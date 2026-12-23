@@ -5,7 +5,7 @@ const hasAny=(ctx,perms)=>isOwner(ctx)||perms.some(p=>ctx.permissions?.includes(
 const studentScoped=['sis_enrollments','sis_assignments','sis_grades','sis_attendance','sis_discipline','sis_fees'];
 async function studentNames(rows){const ids=[...new Set((rows||[]).map(x=>x.student_profile_id).filter(Boolean))];if(!ids.length)return rows||[];const profiles=await db('profiles',{query:`select=id,display_name,school_email&id=in.(${ids.map(encodeURIComponent).join(',')})`});const map=new Map(profiles.map(p=>[p.id,p.display_name||p.school_email]));return rows.map(x=>({...x,student_name:map.get(x.student_profile_id)||'Student'}));}
 export default async function handler(req,res){
- if(!method(req,res,['GET','POST']))return;
+ if(!method(req,res,['GET','POST','PATCH','DELETE']))return;
  try{
   const ctx=await currentUser(req);if(!ctx)return json(res,401,{error:'Sign in with an active Quvan High School account.'});
   const student=ctx.profile.account_type==='student';
@@ -33,6 +33,23 @@ export default async function handler(req,res){
    const [namedClasses,namedAssignments,namedGrades,namedAttendance,namedDiscipline,namedFees]=await Promise.all([studentNames(classes),studentNames(assignments),studentNames(grades),studentNames(attendance),studentNames(discipline),studentNames(fees)]);
    const staffIds=staff.map(x=>x.id);const details=staffIds.length?await db('staff_details',{query:`select=profile_id,position,department&profile_id=in.(${staffIds.map(encodeURIComponent).join(',')})`}):[];const detailMap=new Map(details.map(x=>[x.profile_id,x]));
    return json(res,200,{profile:ctx.profile,role:ctx.profile.role,permissions:ctx.permissions,classes,assignments,grades,attendance,notices,students,staff:staff.map(s=>({...s,...detailMap.get(s.id)})),allClasses:namedClasses,allAssignments:namedAssignments,allGrades:namedGrades,allAttendance:namedAttendance,discipline:namedDiscipline,calendar,fees:namedFees,allNotices,support,accounts,source:'Quvan High School website SIS database.'});
+  }
+  if(req.method==='PATCH'||req.method==='DELETE'){
+   const b=req.body||{},id=clean(b.id,64);
+   if(b.action!=='calendar'||!hasAny(ctx,['manage_calendar','manage_sis','sis_settings_manage']))return json(res,403,{error:'You do not have permission to manage calendar events.'});
+   if(!/^[0-9a-f-]{36}$/i.test(id))return json(res,400,{error:'Choose a valid calendar event.'});
+   const exists=await db('sis_calendar_events',{query:`select=id&id=eq.${encodeURIComponent(id)}&limit=1`});
+   if(!exists.length)return json(res,404,{error:'Calendar event not found.'});
+   if(req.method==='DELETE'){
+    await db('sis_calendar_events',{method:'DELETE',query:`id=eq.${encodeURIComponent(id)}`});
+    await db('audit_logs',{method:'POST',body:{actor_id:ctx.user.id,action:'sis_calendar_deleted',details:{id}}});
+    return json(res,200,{ok:true,message:'Calendar event deleted.'});
+   }
+   const title=clean(b.title,180),eventDate=clean(b.event_date,10);
+   if(!title||!/^\d{4}-\d{2}-\d{2}$/.test(eventDate))return json(res,400,{error:'Enter a valid event title and date.'});
+   await db('sis_calendar_events',{method:'PATCH',query:`id=eq.${encodeURIComponent(id)}`,body:{title,event_date:eventDate,category:clean(b.category,80)||'School event',details:clean(b.details,3000)}});
+   await db('audit_logs',{method:'POST',body:{actor_id:ctx.user.id,action:'sis_calendar_updated',details:{id}}});
+   return json(res,200,{ok:true,message:'Calendar event updated.'});
   }
   const b=req.body||{},action=clean(b.action,40),perms=writePermission[action];if(!perms)return json(res,400,{error:'Unknown SIS action.'});
   if(action==='support'){await db('sis_support_requests',{method:'POST',body:{profile_id:ctx.user.id,subject:clean(b.subject,180),body:clean(b.body,5000),status:'Open'}});return json(res,201,{ok:true});}
