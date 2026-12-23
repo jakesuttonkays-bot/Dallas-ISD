@@ -1,6 +1,6 @@
 import { json, method, db } from '../lib/server.js';
 
-// Quvan school addresses are also the Supabase Auth email addresses.
+// School addresses are login IDs. auth_email stores the deliverable Supabase Auth email.
 export default async function handler(req, res) {
   if (!method(req, res, ['POST'])) return;
   const schoolEmail = String(req.body?.schoolEmail || '').trim().toLowerCase();
@@ -17,16 +17,17 @@ export default async function handler(req, res) {
   if (!base || !anon) return json(res, 503, { error: 'Sign-in is temporarily unavailable.' });
   try {
     const rows = await db('profiles', {
-      query: `select=id,school_email,account_type,account_status&school_email=eq.${encodeURIComponent(schoolEmail)}&limit=1`
+      query: `select=id,school_email,auth_email,account_type,account_status&school_email=eq.${encodeURIComponent(schoolEmail)}&limit=1`
     });
     const profile = rows?.[0];
     if (!profile || profile.account_type !== type || profile.account_status !== 'active') {
       return json(res, 401, { error: 'School email or password is incorrect, or the account is not active.' });
     }
+    const authEmail = String(profile.auth_email || profile.school_email).trim().toLowerCase();
     const auth = await fetch(`${base}/auth/v1/token?grant_type=password`, {
       method: 'POST',
       headers: { apikey: anon, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email: profile.school_email, password })
+      body: JSON.stringify({ email: authEmail, password })
     });
     const result = await auth.json().catch(() => ({}));
     if (!auth.ok || !result.access_token || !result.refresh_token) {
