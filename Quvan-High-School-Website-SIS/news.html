@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="News, announcements, and stories from Quvan High School.">
+<meta name="theme-color" content="#071b3d">
+<title>News & Articles | Quvan High School</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=quvan-westbridge-news">
+<link rel="icon" type="image/webp" href="assets/quvan-crest.webp">
+<style>
+.news-hero{background:linear-gradient(100deg,rgba(4,19,41,.97),rgba(7,27,61,.82)),url('assets/quvan-hero.webp') center/cover;color:#fff;border-bottom:3px solid #174caa}
+.news-hero-inner{min-height:195px;display:flex;align-items:center;justify-content:space-between;gap:30px}
+.news-hero h1{font:800 clamp(34px,4vw,42px)/1.1 Manrope;letter-spacing:-.04em;margin:12px 0}
+.news-hero p{font-size:14px;color:#e1e9f5;margin:0}
+.news-hero .eyebrow{color:#b8cbe8}
+.news-hero img{width:140px;height:140px;object-fit:contain;filter:drop-shadow(0 10px 24px #0006)}
+.news-content{min-height:350px;background:#f2f5fa;padding:36px 0 70px}
+.news-filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:26px}
+.news-filter{border:1px solid #dbe3ee;background:#fff;color:#43536b;border-radius:30px;padding:9px 17px;font:700 11px 'DM Sans';cursor:pointer}
+.news-filter.active,.news-filter:hover{background:#071b3d;color:#fff;border-color:#071b3d;box-shadow:0 3px 0 #174caa}
+.news-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.news-card{background:#fff;border:1px solid #e0e6ef;border-radius:5px;overflow:hidden;box-shadow:0 8px 24px #071b3d08}
+.news-card[hidden]{display:none}
+.news-card-art{height:135px;background:linear-gradient(135deg,#071b3d,#174caa);display:grid;place-items:center;color:#dce8f8;font:800 30px Manrope;letter-spacing:.08em}
+.news-card-body{padding:20px}
+.news-card-tag{font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:#174caa;font-weight:800}
+.news-card h2{font:700 18px/1.3 Manrope;color:#071b3d;margin:10px 0}
+.news-card p{font-size:12px;line-height:1.7;color:#5d6d82;margin:0}
+.news-date{font-size:10px;color:#7d8ba0;margin-top:15px}
+.news-empty{background:#fff;border:1px solid #e0e6ef;border-radius:5px;text-align:center;padding:52px 20px;color:#5d6d82}
+.news-empty h2{font:700 20px Manrope;color:#071b3d;margin:0 0 8px}
+@media(max-width:760px){.news-hero-inner{min-height:180px}.news-hero img{width:95px;height:95px}.news-grid{grid-template-columns:1fr}.news-content{padding:27px 0 55px}}
+</style>
+</head>
+<body>
+<header class="header quvan-header"><div class="wrap nav-wrap">
+<a class="brand" href="index.html"><span class="crest brand-crest"><img src="assets/quvan-crest.webp" alt="Quvan High School seal"></span><span class="brand-copy"><strong>Quvan High School</strong><small>HOME OF THE BLUE DOLPHINS</small></span></a>
+<button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+<nav class="nav"><a href="index.html">Home</a><a href="news.html" aria-current="page">News</a><a href="index.html#calendar">Calendar</a><a href="index.html#student-life">Student Life</a><a href="index.html#about">About</a><a href="employment.html">Careers</a><a href="index.html#resources">Contact Us</a><a class="join-link" href="sis.html">Sign in</a></nav>
+</div></header>
+<main>
+<section class="news-hero"><div class="wrap news-hero-inner"><div><div class="eyebrow">BLUE DOLPHIN NEWS</div><h1>News & Articles</h1><p>Announcements, stories and updates from around Quvan High School.</p></div><img src="assets/quvan-crest.webp" alt="Quvan Blue Dolphins school crest"></div></section>
+<section class="news-content"><div class="wrap">
+<div class="news-filters" role="group" aria-label="Filter news"><button class="news-filter active" data-filter="all" aria-pressed="true">All</button><button class="news-filter" data-filter="news" aria-pressed="false">News</button><button class="news-filter" data-filter="articles" aria-pressed="false">Articles</button><button class="news-filter" data-filter="announcements" aria-pressed="false">Announcements</button><button class="news-filter" data-filter="athletics" aria-pressed="false">Athletics</button></div>
+<div class="news-grid" id="news-grid" aria-live="polite"></div>
+<div class="news-empty" id="news-empty"><h2>News and updates are coming soon</h2><p>Check back here for announcements, stories, and updates from Quvan High School.</p></div>
+</div></section>
+</main>
+<footer><div class="wrap footer-main"><a class="brand footer-brand" href="index.html"><span class="crest brand-crest"><img src="assets/quvan-crest.webp" alt="Quvan High School seal"></span><span class="brand-copy"><strong>Quvan High School</strong><small>HOME OF THE BLUE DOLPHINS</small></span></a><div class="footer-nav"><a href="index.html#about">About</a><a href="news.html">News</a><a href="index.html#calendar">Calendar</a><a href="index.html#student-life">Student Life</a><a href="employment.html">Careers</a><a href="sis.html">SIS Portal</a></div></div><div class="wrap footer-bottom"><span>© 2026 Quvan High School. All rights reserved.</span><span># OUR WATER.</span></div></footer>
+<script src="script.js"></script>
+<script>
+const filterButtons=[...document.querySelectorAll('.news-filter')];
+let articles=[];
+function renderNews(filter='all'){
+ const grid=document.getElementById('news-grid');grid.innerHTML='';
+ const visible=articles.filter(a=>filter==='all'||String(a.category||'announcements').toLowerCase()===filter);
+ visible.forEach(a=>{const card=document.createElement('article');card.className='news-card';const art=document.createElement('div');art.className='news-card-art';art.textContent='QUVAN';const body=document.createElement('div');body.className='news-card-body';const tag=document.createElement('div');tag.className='news-card-tag';tag.textContent=a.category||'Announcement';const h=document.createElement('h2');h.textContent=a.title||'School update';const p=document.createElement('p');p.textContent=a.summary||a.body||'';const date=document.createElement('div');date.className='news-date';date.textContent=a.created_at?new Date(a.created_at).toLocaleDateString():'Quvan High School';body.append(tag,h,p,date);card.append(art,body);grid.append(card);});
+ document.getElementById('news-empty').hidden=visible.length>0;
+}
+filterButtons.forEach(btn=>btn.addEventListener('click',()=>{filterButtons.forEach(b=>{b.classList.toggle('active',b===btn);b.setAttribute('aria-pressed',String(b===btn));});renderNews(btn.dataset.filter);}));
+(async()=>{try{const response=await fetch('/api/cms');if(!response.ok)return;const data=await response.json();articles=Array.isArray(data.announcements)?data.announcements:[];renderNews(document.querySelector('.news-filter.active').dataset.filter);}catch{}})();
+</script>
+</body></html>
