@@ -34,7 +34,7 @@
 @media(max-width:760px){.news-hero-inner{min-height:180px}.news-hero img{width:95px;height:95px}.news-grid{grid-template-columns:1fr}.news-content{padding:27px 0 55px}}
 </style>
 </head>
-<body>
+<body data-site-area="website">
 <header class="header quvan-header"><div class="wrap nav-wrap">
 <a class="brand" href="index.html"><span class="crest brand-crest"><img src="assets/quvan-crest.webp" alt="Quvan High School seal"></span><span class="brand-copy"><strong>Quvan High School</strong><small>HOME OF THE BLUE DOLPHINS</small></span></a>
 <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
@@ -62,4 +62,4 @@ function renderNews(filter='all'){
 filterButtons.forEach(btn=>btn.addEventListener('click',()=>{filterButtons.forEach(b=>{b.classList.toggle('active',b===btn);b.setAttribute('aria-pressed',String(b===btn));});renderNews(btn.dataset.filter);}));
 (async()=>{try{const response=await fetch('/api/cms');if(!response.ok)return;const data=await response.json();articles=Array.isArray(data.announcements)?data.announcements:[];renderNews(document.querySelector('.news-filter.active').dataset.filter);}catch{}})();
 </script>
-</body></html>
+<script src="site-control.js?v=quvan-cutoff-1"></script></body></html>
