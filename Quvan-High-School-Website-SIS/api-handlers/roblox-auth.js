@@ -119,7 +119,7 @@ export default async function handler(req, res) {
 
     if (session.intent === 'link') {
       const ownerRows = await db('profiles', {
-        query: `select=id,account_status& id=eq.${encodeURIComponent(session.userId)}&limit=1`.replace('& ', '&')
+        query: `select=id,account_status&id=eq.${encodeURIComponent(session.userId)}&limit=1`
       });
       if (!ownerRows?.[0] || ownerRows[0].account_status !== 'active') {
         return redirect(res, `${site}?roblox_error=verification`);
