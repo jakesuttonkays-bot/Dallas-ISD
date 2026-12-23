@@ -8,8 +8,8 @@ export default async function handler(req, res) {
     const schoolEmail = clean(body.schoolEmail, 180).toLowerCase();
     const personalEmail = clean(body.personalEmail, 180).toLowerCase();
     const displayName = clean(body.displayName, 80);
-    if (!/^[0-9a-f-]{36}$/i.test(userId) || !schoolEmail.endsWith('@stu.ashtonhigh.com') || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(personalEmail) || !displayName) {
-      return json(res, 400, { error: 'Enter a valid student school email, personal email, and display name.' });
+    if (!/^[0-9a-f-]{36}$/i.test(userId) || !schoolEmail.endsWith('@stu.quvan.com') || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(personalEmail) || !displayName) {
+      return json(res, 400, { error: 'Enter a valid Quvan student school email, personal email, and display name.' });
     }
     const base = (process.env.SUPABASE_URL || '').replace(/\/$/, '');
     if (!base || !process.env.SUPABASE_SECRET_KEY) return json(res, 503, { error: 'Student registration is not configured.' });
