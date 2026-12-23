@@ -13,6 +13,7 @@ import studentRegistration from '../api-handlers/student-registration.js';
 import registrationStatus from '../api-handlers/registration-status.js';
 import sis from '../api-handlers/sis.js';
 import schoolLogin from '../api-handlers/school-login.js';
+import { db } from '../lib/server.js';
 import siteControl from '../api-handlers/site-control.js';
 
 const routes = {
@@ -36,5 +37,18 @@ export default async function handler(req, res) {
   const pathname = new URL(req.url || '/', 'https://ashtonhigh.com').pathname.replace(/\/$/, '') || '/';
   const target = routes[pathname];
   if (!target) return res.status(404).json({ error: 'API route not found.' });
+  if (['/api/sis','/api/mail','/api/student-registration'].includes(pathname) || (pathname === '/api/cms' && req.method === 'GET' && req.query?.type !== 'manage') || (pathname === '/api/employment' && req.method === 'POST')) {
+    try {
+      const rows = await db('site_control', { query: 'select=scope&id=eq.true&limit=1' });
+      const scope = rows?.[0]?.scope || 'open';
+      const sisClosed = scope === 'sis' || scope === 'both';
+      const websiteClosed = scope === 'website' || scope === 'both';
+      if ((sisClosed && ['/api/sis','/api/mail','/api/student-registration'].includes(pathname)) || (websiteClosed && ((pathname === '/api/cms' && req.query?.type !== 'manage') || pathname === '/api/employment'))) {
+        return res.status(503).json({ error: 'This Quvan High School service is temporarily unavailable.' });
+      }
+    } catch (error) {
+      console.error('[Quvan availability check]', error?.message || 'Unknown error');
+    }
+  }
   return target(req, res);
 }
