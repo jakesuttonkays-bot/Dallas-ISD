@@ -21,7 +21,7 @@ export default async function handler(req,res){
    ]);
    if(student){const [discipline,calendar,fees,support]=await Promise.all([db('sis_discipline',{query:`select=id,incident_date,incident_type,status,notes&student_profile_id=eq.${encodeURIComponent(uid)}&order=incident_date.desc`}),db('sis_calendar_events',{query:'select=id,title,event_date,category,details&order=event_date.asc'}),db('sis_fees',{query:`select=id,description,amount,status,due_date&student_profile_id=eq.${encodeURIComponent(uid)}&order=due_date.asc`}),db('sis_support_requests',{query:`select=id,subject,body,status,created_at&profile_id=eq.${encodeURIComponent(uid)}&order=created_at.desc`})]);return json(res,200,{profile:ctx.profile,classes,assignments,grades,attendance,notices,discipline,calendar,fees,support,source:'Quvan High School website SIS records.'});}
    const [students,staff,discipline,calendar,fees,allNotices,support,accounts]=await Promise.all([
-    db('profiles',{query:'select=id,display_name,school_email,account_status,account_type,role&account_type=eq.student&order=display_name.asc'}),
+    db('profiles',{query:'select=id,display_name,school_email,account_status,account_type,role,grade_level&account_type=eq.student&order=display_name.asc'}),
     db('profiles',{query:'select=id,display_name,school_email,account_status,account_type,role&account_type=eq.staff&order=display_name.asc'}),
     db('sis_discipline',{query:'select=id,student_profile_id,incident_date,incident_type,status,notes&order=incident_date.desc'}),
     db('sis_calendar_events',{query:'select=id,title,event_date,category,details&order=event_date.asc'}),
