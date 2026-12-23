@@ -13,6 +13,7 @@ import studentRegistration from '../api-handlers/student-registration.js';
 import registrationStatus from '../api-handlers/registration-status.js';
 import sis from '../api-handlers/sis.js';
 import schoolLogin from '../api-handlers/school-login.js';
+import robloxAuth from '../api-handlers/roblox-auth.js';
 
 const routes = {
   '/api/accounts': accounts,
@@ -27,6 +28,8 @@ const routes = {
   '/api/student-registration': studentRegistration,
   '/api/registration-status': registrationStatus,
   '/api/school-login': schoolLogin,
+  '/api/roblox-auth/start': robloxAuth,
+  '/api/roblox-auth/callback': robloxAuth,
   '/api/sis': sis,
 };
 
