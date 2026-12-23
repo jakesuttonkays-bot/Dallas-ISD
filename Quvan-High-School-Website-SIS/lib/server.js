@@ -52,5 +52,5 @@ export async function requireUser(req,res,permission) {
     return ctx;
   } catch(e) { json(res,500,{error:'Could not verify account permissions.'}); return null; }
 }
-export function isOwner(ctx) { return ctx?.profile?.role === 'owner' && ctx.profile.account_type === 'staff' && ctx.profile.account_status === 'active' && ctx.profile.school_email?.toLowerCase() === (process.env.ASHTON_OWNER_EMAIL || 'jake.monroe@ashtonhigh.com'); }
+export function isOwner(ctx) { return ctx?.profile?.role === 'owner' && ctx.profile.account_type === 'staff' && ctx.profile.account_status === 'active' && ctx.profile.school_email?.toLowerCase() === (process.env.QUVAN_OWNER_EMAIL || 'jake.monroe@quvan.com'); }
 export function clean(v,max=5000) { return String(v ?? '').trim().slice(0,max); }
