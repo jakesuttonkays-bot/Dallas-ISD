@@ -10,6 +10,7 @@ import mail from '../api-handlers/mail.js';
 import me from '../api-handlers/me.js';
 import publicConfig from '../api-handlers/public-config.js';
 import studentRegistration from '../api-handlers/student-registration.js';
+import robloxLink from '../api-handlers/roblox-link.js';
 import registrationStatus from '../api-handlers/registration-status.js';
 import sis from '../api-handlers/sis.js';
 import schoolLogin from '../api-handlers/school-login.js';
@@ -27,6 +28,7 @@ const routes = {
   '/api/me': me,
   '/api/public-config': publicConfig,
   '/api/student-registration': studentRegistration,
+  '/api/roblox-link': robloxLink,
   '/api/registration-status': registrationStatus,
   '/api/school-login': schoolLogin,
   '/api/site-control': siteControl,
