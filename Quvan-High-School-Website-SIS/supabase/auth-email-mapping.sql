@@ -1,5 +1,5 @@
--- Ashton High School: separate school login names from deliverable email addresses.
--- Back up the project before running this migration.
+-- Quvan High School: separate school login names from deliverable email addresses.
+-- Run once in Supabase SQL Editor using the postgres role.
 -- Existing Auth users keep their UUIDs and current Auth email addresses.
 
 alter table public.profiles
