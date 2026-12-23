@@ -5,6 +5,13 @@ alter table public.profiles
   add column if not exists grade_level smallint;
 
 alter table public.profiles
+  add column if not exists roblox_user_id text;
+
+create unique index if not exists profiles_roblox_user_id_unique
+  on public.profiles (roblox_user_id)
+  where roblox_user_id is not null;
+
+alter table public.profiles
   drop constraint if exists profiles_grade_level_check;
 
 alter table public.profiles
