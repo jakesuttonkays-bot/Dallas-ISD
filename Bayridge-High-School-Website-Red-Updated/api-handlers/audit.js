@@ -1,2 +1,0 @@
-import {db,json,method,requireUser,isOwner} from '../lib/server.js';
-export default async function handler(req,res){if(!method(req,res,['GET']))return;try{const ctx=await requireUser(req,res);if(!ctx)return;if(!isOwner(ctx))return json(res,403,{error:'Owner only.'});const logs=await db('audit_logs',{query:'select=id,actor_id,action,target_profile_id,details,created_at&order=created_at.desc&limit=100'});return json(res,200,{logs});}catch(e){return json(res,500,{error:e.message||'Audit log unavailable.'});}}
