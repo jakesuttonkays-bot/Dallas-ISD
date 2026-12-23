@@ -58,7 +58,7 @@ async function robloxRequest(path, options = {}) {
   return data;
 }
 export async function getGroupMembership(robloxUserId) {
-  const filter = 'user == "users/' + String(robloxUserId).replace(/[^0-9]/g, '') + '"';
+  const filter = "user == 'users/" + String(robloxUserId).replace(/[^0-9]/g, '') + "'";
   const query = new URLSearchParams({ filter, maxPageSize: '1' });
   const data = await robloxRequest('/cloud/v2/groups/' + encodeURIComponent(groupId()) + '/memberships?' + query);
   return (data.groupMemberships || []).find(x => x.user === 'users/' + robloxUserId) || null;
@@ -67,7 +67,7 @@ export async function assignGradeRole(membership, gradeLevel) {
   const names = { 9: 'Freshmen', 10: 'Sophomore', 11: 'Junior', 12: 'Senior' };
   const expected = names[Number(gradeLevel)];
   if (!expected || !membership?.path) throw new Error('A valid grade and group membership are required.');
-  const data = await robloxRequest('/cloud/v2/groups/' + encodeURIComponent(groupId()) + '/roles');
+  const data = await robloxRequest('/cloud/v2/groups/' + encodeURIComponent(groupId()) + '/roles?maxPageSize=20');
   const roles = data.groupRoles || data.roles || [];
   const role = roles.find(x => String(x.displayName || x.name || '').trim().toLowerCase() === expected.toLowerCase());
   if (!role?.id) throw new Error('The Roblox group role "' + expected + '" was not found.');
