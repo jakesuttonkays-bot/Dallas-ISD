@@ -45,7 +45,7 @@ export default async function handler(req, res) {
   const state = url.searchParams.get('state');
   const code = url.searchParams.get('code');
   if (!saved || !state || state !== saved.state || !code) {
-    return redirect(res, '/sis.html?roblox=error', ['quvan_roblox_oauth=; ' + cookieBase + '; Max-Age=0']);
+    return redirect(res, '/sis.html?roblox=error&register=1', ['quvan_roblox_oauth=; ' + cookieBase + '; Max-Age=0']);
   }
   try {
     const body = new URLSearchParams({
@@ -69,13 +69,13 @@ export default async function handler(req, res) {
     const user = await userResponse.json().catch(() => ({}));
     if (!userResponse.ok || !/^\\d+$/.test(String(user.sub || ''))) throw new Error('Roblox did not return a verified account ID.');
     const identityCookie = 'quvan_roblox_identity=' + signedValue({ robloxUserId: String(user.sub), exp: Date.now() + 10 * 60 * 1000 }) + '; ' + cookieBase + '; Max-Age=600';
-    return redirect(res, '/sis.html?roblox=linked', [
+    return redirect(res, '/sis.html?roblox=linked&register=1', [
       'quvan_roblox_oauth=; ' + cookieBase + '; Max-Age=0',
       identityCookie
     ]);
   } catch (error) {
     console.error('[Quvan Roblox OAuth]', error.message || 'OAuth callback failed');
-    return redirect(res, '/sis.html?roblox=error', [
+    return redirect(res, '/sis.html?roblox=error&register=1', [
       'quvan_roblox_oauth=; ' + cookieBase + '; Max-Age=0'
     ]);
   }
