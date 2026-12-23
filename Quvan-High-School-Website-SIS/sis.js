@@ -18,6 +18,8 @@ async function loadSIS(){snapshot=await api('/api/sis');const d=snapshot;const c
  table('#student-records',['Student','Email','Status','Account'],(d.students||[]).map(s=>[s.display_name,s.school_email,s.account_status,s.account_type]));
  table('#staff-records',['Staff member','Email','Position','Role'],(d.staff||[]).map(s=>[s.display_name,s.school_email,s.position,s.role]));
  table('#course-records',['Student','Course','Teacher','Period','Room','Term'],(d.allClasses||[]).map(x=>[x.student_name,x.course_name,x.teacher_name,x.period,x.room,x.term]));
+ table('#schedule-records',['Course','Teacher','Period','Room','Term'],classes.map(x=>[x.course_name,x.teacher_name,x.period,x.room,x.term]));
+ table('#class-records',['Student','Course','Teacher','Period','Room','Term'],(d.allClasses||[]).map(x=>[x.student_name,x.course_name,x.teacher_name,x.period,x.room,x.term]));
  table('#assignment-records',['Student','Course','Assignment','Due','Status'],(d.allAssignments||[]).map(x=>[x.student_name,x.course_name,x.title,x.due_at,x.status]));
  table('#grade-records',['Student','Course','Assignment','Score','Possible','Letter'],(d.allGrades||[]).map(x=>[x.student_name,x.course_name,x.assignment_title,x.score,x.possible,x.letter_grade]));
  table('#attendance-records',['Student','Date','Status','Course','Notes'],(d.allAttendance||[]).map(x=>[x.student_name,x.school_date,x.status,x.course_name,x.notes]));
