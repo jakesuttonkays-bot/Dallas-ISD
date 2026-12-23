@@ -32,7 +32,7 @@ export async function currentUser(req) {
   const r = await fetch(`${base()}/auth/v1/user`, { headers:{ apikey:anon(), Authorization:`Bearer ${token}` } });
   if (!r.ok) return null;
   const user = await r.json();
-  const rows = await db('profiles',{query:`select=id,school_email,account_type,role,account_status,display_name&id=eq.${encodeURIComponent(user.id)}&limit=1`});
+  const rows = await db('profiles',{query:`select=id,school_email,account_type,role,account_status,display_name,grade_level&id=eq.${encodeURIComponent(user.id)}&limit=1`});
   if (!rows?.length) return null;
   let profile = rows[0];
   // Email confirmation alone never activates staff. An authorized administrator must approve the pending profile.
