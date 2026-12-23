@@ -7,10 +7,11 @@ export default async function handler(req,res){
   const b=req.body||{};
   const name=clean(b.name,120),schoolEmail=clean(b.schoolEmail,180).toLowerCase(),personalEmail=clean(b.personalEmail,180).toLowerCase(),position=clean(b.position,120),department=clean(b.department,120);
   const role=b.role==='school_admin'?'school_admin':'staff';
-  if(!name||!position||!schoolEmail.endsWith('@quvan.com')||schoolEmail.endsWith('@stu.ashtonhigh.com')||!/^\S+@\S+\.\S+$/.test(personalEmail))return json(res,400,{error:'Enter a staff name, @ashtonhigh.com school email, personal email, and position.'});
+  if(!name||!position||!schoolEmail.endsWith('@quvan.com')||schoolEmail.endsWith('@stu.quvan.com')||!/^\S+@\S+\.\S+$/.test(personalEmail))return json(res,400,{error:'Enter a staff name, @quvan.com school email, personal email, and position.'});
   const duplicate=await db('profiles',{query:`select=id&or=(school_email.eq.${encodeURIComponent(schoolEmail)},auth_email.eq.${encodeURIComponent(personalEmail)})&limit=1`});
   if(duplicate?.length)return json(res,409,{error:'That school email or personal email is already connected to an account.'});
   const base=(process.env.SUPABASE_URL||'').replace(/\/$/,'');
+  if(!base||!process.env.SUPABASE_SECRET_KEY)return json(res,503,{error:'Staff invitations are not configured.'});
   const invite=await fetch(`${base}/auth/v1/invite?redirect_to=${encodeURIComponent((process.env.QUVAN_SITE_URL||'https://quvan-high-school-sis.vercel.app')+'/sis.html?invite=1')}`,{method:'POST',headers:serviceHeaders({'Content-Type':'application/json'}),body:JSON.stringify({email:personalEmail,data:{display_name:name,school_email:schoolEmail,quvan_high_school_invite:true}})});
   const result=await invite.json();
   if(!invite.ok)return json(res,400,{error:result.msg||result.message||'Supabase could not send the invitation. Check Auth email settings.'});
