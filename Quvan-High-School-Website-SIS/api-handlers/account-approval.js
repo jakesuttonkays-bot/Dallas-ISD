@@ -13,7 +13,7 @@ export default async function handler(req, res) {
     }
     const target = await db('profiles', { query: `select=id,school_email,role,account_status&id=eq.${encodeURIComponent(id)}&limit=1` });
     if (!target?.length) return json(res, 404, { error: 'Account not found.' });
-    if (target[0].role === 'owner' || target[0].school_email?.toLowerCase() === (process.env.ASHTON_OWNER_EMAIL || 'jake.monroe@ashtonhigh.com')) {
+    if (target[0].role === 'owner' || target[0].school_email?.toLowerCase() === (process.env.QUVAN_OWNER_EMAIL || 'jake.monroe@quvan.com')) {
       return json(res, 403, { error: 'The permanent Owner account cannot be changed here.' });
     }
     await db('profiles', { method: 'PATCH', query: `id=eq.${encodeURIComponent(id)}`, body: { account_status: status } });
