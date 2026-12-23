@@ -4,6 +4,10 @@
 alter table public.profiles
   add column if not exists grade_level smallint;
 
+-- Remove legacy Roblox linkage fields if an earlier version created them.
+drop index if exists public.profiles_roblox_user_id_unique;
+alter table public.profiles drop column if exists roblox_user_id;
+
 alter table public.profiles
   drop constraint if exists profiles_grade_level_check;
 
